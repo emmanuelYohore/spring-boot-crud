@@ -50,7 +50,7 @@ public class ProductController {
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<Product> deleteProduct(@PathVariable UUID id){
+    public ResponseEntity<Void> deleteProduct(@PathVariable UUID id){
         Product product = productService.findProduct(id);
         if(product != null){
             productService.deleteProduct(id);
