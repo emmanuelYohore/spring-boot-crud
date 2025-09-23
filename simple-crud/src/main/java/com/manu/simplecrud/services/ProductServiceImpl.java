@@ -42,9 +42,8 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public Product deleteProduct(UUID id){
-        Product existingProduct = productRepository.findById(id).orElseThrow(() -> new RuntimeException("Not Found"));
+    public void deleteProduct(UUID id){
+
         productRepository.deleteById(id);
-        return existingProduct;
     }
 }
